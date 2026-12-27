@@ -52,7 +52,7 @@ a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{c
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity .6s}.hero>img.var{opacity:1}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#2b0a22e0,#2b0a22a6 30%,#2b0a2200 58%)}
 .hero .ic{width:min(1400px,100% - 40px);display:grid;grid-template-columns:minmax(330px,.5fr) minmax(0,1.6fr);gap:20px;align-items:center;min-height:min(calc(100vh - 71px),820px);padding-block:26px 34px}
-.hero h1{font-size:clamp(40px,3.9vw,62px)}.hero .soz{font-size:19px;margin:18px 0 24px;max-width:34ch}
+.hero h1{font-size:clamp(40px,3.9vw,54px)}.hero .soz{font-size:19px;margin:18px 0 24px;max-width:34ch}
 .dunyalar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:30px;max-width:370px}
 .dunyalar button{border:0;background:#ffffff26;color:#fff;border-radius:18px;padding:6px 4px 8px;font-weight:700;font-size:15px;line-height:1.2}.dunyalar button img{height:62px;width:auto;margin:0 auto 4px}
 .dunyalar button[aria-pressed=true]{background:#fff;color:var(--ink)}.dunyalar button:hover{background:#ffffff4d}.dunyalar button[aria-pressed=true]:hover{background:#fff}
