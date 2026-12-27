@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codemino · Blokları diz, maymun yürüsün</title>
+<meta name="description" content="Codemino, çocukların blok dizerek kodlamayı öğrendiği oyun platformu. Yedi oyun, 42 bölüm; bloktan Python ve JavaScript'e.">
+<meta property="og:title" content="Codemino · Blokları diz, maymun yürüsün">
+<meta property="og:description" content="Kodlamayı oynayarak öğreten yedi oyun. Hemen dene.">
+<meta property="og:image" content="https://talent14-edu.github.io/codemino/img/og.jpg">
+<meta name="theme-color" content="#D3121A">
+<link rel="icon" href="img/ikon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Grandstander:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust"><div class="ic">
+  <a class="logo" href="#ust" aria-label="Codemino ana sayfa"><img src="img/logo.webp" alt="Codemino" width="604" height="120"></a>
+  <nav aria-label="Sayfa"><a href="#dil">Bloktan koda</a><a href="#oyunlar">Oyunlar</a><a href="#patika">Patika</a><a href="#okul">Okullar için</a></nav>
+  <a class="duz" href="https://app.talent14.com/games">Giriş yap</a>
+  <a class="btn" href="#demo">Demo iste</a>
+</div></header>
+<main>
+<section class="hero" id="ust" aria-labelledby="h1">
+  <div class="ic">
+    <div>
+      <h1 id="h1">Blokları diz, maymun yürüsün.</h1>
+      <p class="soz">Kodlamayı oynayarak öğren. Tahta hazır, ilk bloğu sen koy.</p>
+      <a class="btn" href="patika/">Patikaya başla</a>
+      <div class="dunyalar" id="dunyalar" role="group" aria-label="Dünya seç"></div>
+      <p class="ipucu" id="ipucu"></p>
+    </div>
+    <div style="position:relative"><div class="asamalar" id="asamalar" role="group" aria-label="Adım seç"></div><div id="oyun"></div></div>
+  </div>
+</section>
+
+<section class="bolum dil" id="dil" aria-labelledby="h-dil"><div class="ic">
+  <h2 id="h-dil">Aynı kod, üç dilde.</h2>
+  <p class="giris">Çocuk bloklarla başlar, hazır olunca Python ya da JavaScript’e geçer. Yukarıdaki tahtada kurduğun kod burada üç dile birden çevrilir.</p>
+  <div class="uc">
+    <article style="--r:var(--mavi)"><h3><i></i>Blok</h3><div class="blokliste" id="dBlok"></div></article>
+    <article style="--r:var(--yesil)"><h3><i></i>Python</h3><pre id="dPy" tabindex="0" aria-label="Python kodu"></pre></article>
+    <article style="--r:var(--kirmizi)"><h3><i></i>JavaScript</h3><pre id="dJs" tabindex="0" aria-label="JavaScript kodu"></pre></article>
+  </div>
+  <div class="alt-satir"><button class="btn acik" id="satirsatir" type="button">Satır satır çalıştır</button><span id="dilNot"></span></div>
+</div></section>
+
+<section class="bolum" id="oyunlar" aria-labelledby="h-oyun"><div class="ic">
+  <h2 id="h-oyun">Yedi oyun, 42 bölüm.</h2>
+  <p class="giris">Dört dünyada aynı maymun, her dünyada yeni bir kavram. Üç arkadaşı da çizmeyi, değişkenleri ve dizileri anlatıyor.</p>
+  <div class="serit" id="serit"></div>
+  <div class="dostlar" id="dostlar"></div>
+</div></section>
+
+<section class="bolum yolb" id="patika" aria-labelledby="h-pat"><div class="ic iki">
+  <div>
+    <h2 id="h-pat">Bir yumak ip, on iki adım.</h2>
+    <p class="giris">Kod patikası dört dünyadan geçer. Her adım küçük bir görev, bitince sıradaki açılır.</p>
+    <ul class="madde">
+      <li><b>Kısa kod, çok yıldız</b>Görevi en az blokla çözen üç yıldız alır.</li>
+      <li><b>Hata da görevdir</b>“Hatayı bul” adımlarında kod hazır ama yanlış gelir.</li>
+      <li><b>Sonunda belge</b>On iki adımı bitiren adını yazar, kod belgesini alır.</li>
+    </ul>
+    <a class="btn" href="patika/">Patikayı aç</a>
+  </div>
+  <div class="yol" id="yol"></div>
+</div></section>
+
+<section class="bolum okul" id="okul" aria-labelledby="h-okul"><div class="ic iki">
+  <div>
+    <h2 id="h-okul">Öğretmen kimin nerede takıldığını görür.</h2>
+    <p class="giris">Bilişim dersinde, kulüpte ya da evde. Öğretmen sınıfa patika verir, ilerlemeyi kavram kavram izler.</p>
+    <ul class="madde">
+      <li><b>Kurulum yok</b>Tarayıcıda açılır. Bilgisayar, tablet ve akıllı tahtada çalışır.</li>
+      <li><b>Yazarak değil, dizerek</b>Okuma yazmaya yeni geçen çocuk da simgelerle ilerler.</li>
+      <li><b>Aynı görev, farklı dil</b>Sınıfın bir kısmı blokla, bir kısmı Python’la çözebilir.</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>4-A sınıfı, Kod Patikası</h3><p class="kucuk">Örnek görünüm, isimler ve değerler temsilidir.</p>
+    <table><thead><tr><th>Öğrenci</th><th>Döngü</th><th>Koşul</th><th>Hata bulma</th></tr></thead><tbody id="sinif"></tbody></table>
+    <p class="not"><b>Bu hafta:</b> Defne, Kerem ve Zeynep “hata bulma”da yavaşladı. Derste “Hatayı bul” adımını tahtada birlikte çözmek iyi gelir.</p>
+  </div>
+</div></section>
+
+<section class="bolum eko" id="ekosistem" aria-labelledby="h-eko"><div class="ic">
+  <h2 id="h-eko">Codemino, <span style="white-space:nowrap">AI-LA</span> ekosisteminin kodlama ilmeği.</h2>
+  <p class="giris">Her platform öğrencinin beceri haritasına kendi alanından veri işler.</p>
+  <div class="ag" id="ag"></div>
+</div></section>
+
+<section class="bolum" id="sss" aria-labelledby="h-sss"><div class="ic sss">
+  <div><h2 id="h-sss">Merak edilenler</h2><img class="sk" src="img/m_kutup.webp" alt="" loading="lazy" width="524" height="960"></div><div id="sorular"></div>
+</div></section>
+
+<section class="bolum demo" id="demo" aria-labelledby="h-demo"><div class="ic iki">
+  <div><h2 id="h-demo">Okulunuzda bir adım oynatalım.</h2><p class="giris">Sınıf düzeylerinizi yazın, size uygun oyunlarla kısa bir gösterim hazırlayalım.</p><img class="kis" src="img/m_galaksi.webp" alt="" loading="lazy" width="700" height="1000"></div>
+  <form class="form" id="form">
+    <label for="f-ad">Ad soyad<input id="f-ad" name="ad" required autocomplete="name"></label>
+    <div class="cift"><label for="f-gorev">Göreviniz<select id="f-gorev" name="gorev"><option>Okul yöneticisi</option><option>Bilişim öğretmeni</option><option>Sınıf öğretmeni</option><option>Veli</option><option>Diğer</option></select></label>
+    <label for="f-sayi">Öğrenci sayısı<input id="f-sayi" name="sayi" inputmode="numeric"></label></div>
+    <label for="f-okul">Okul adı<input id="f-okul" name="okul" required autocomplete="organization"></label>
+    <button class="btn" type="submit">E-postayı hazırla</button>
+    <small id="f-not">Düğme, e-posta uygulamanızda info@ai-la.ai adresine hazır bir ileti açar. Siz göndermeden hiçbir bilgi iletilmez.</small>
+  </form>
+</div></section>
+</main>
+<footer><div class="ic">
+  <div class="sut">
+    <div><img src="img/logo.webp" alt="Codemino" width="604" height="120" style="width:190px;margin-bottom:12px"><p>Çocuklar için oynayarak kodlama.</p></div>
+    <div><b>Codemino</b><a href="#oyunlar">Oyunlar</a><a href="patika/">Kod patikası</a><a href="#dil">Python ve JavaScript</a></div>
+    <div><b>Okullar</b><a href="#okul">Öğretmenler için</a><a href="#demo">Demo iste</a><a href="#sss">Merak edilenler</a></div>
+    <div><b>İletişim</b><a href="mailto:info@ai-la.ai">info@ai-la.ai</a><a href="https://talent14.com/kvkk">KVKK</a></div>
+  </div>
+  <div class="telif"><span>© 2026 AI-LA. Tüm hakları saklıdır.</span><span>Bir <a href="https://ai-la.ai">AI-LA</a> ekosistem ürünüdür.</span></div>
+</div></footer>
+<script src="oyun.js"></script><script src="ana.js"></script>
+</body></html>

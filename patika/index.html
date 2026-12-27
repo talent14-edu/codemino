@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kod Patikası · Codemino</title>
+<meta name="description" content="Dört dünya, on iki adım. Blokları diz, yıldızları topla, kod belgeni al.">
+<meta name="theme-color" content="#D3121A">
+<link rel="icon" href="../img/ikon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Grandstander:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stil.css"><link rel="stylesheet" href="patika.css">
+</head>
+<body>
+<header class="ust"><div class="ic">
+  <a class="logo" href="../" aria-label="Codemino ana sayfa"><img src="../img/logo.webp" alt="Codemino" width="604" height="120"></a>
+  <nav aria-label="Dünyalar" id="unite"></nav>
+  <span class="puan" id="puan"></span>
+</div></header>
+<main>
+  <div class="ic basl"><h1>Kod Patikası</h1><p class="giris" id="durum" role="status"></p><button class="btn" id="siradaki" type="button"></button></div>
+  <div id="yollar"></div>
+  <section class="bolum belgeb" id="belge" aria-labelledby="h-b"><div class="ic">
+    <h2 id="h-b">Kod belgesi</h2><p class="giris" id="belgeNot"></p>
+    <label class="adgir" for="ad" id="adl">Adını yaz<input id="ad" maxlength="32" autocomplete="off"></label>
+    <div class="belgesat"><div class="belge" id="belgeKart"><img src="../img/logo.webp" alt="Codemino" width="604" height="120"><p>Kod belgesi</p><strong id="belgeAd">Adın Soyadın</strong><p id="belgeMetin"></p><img class="yum" src="../img/yumak.webp" alt=""></div><img src="../img/m_galaksi.webp" alt="" loading="lazy" width="664" height="960"></div>
+    <div class="dug"><button class="btn" id="yazdir" type="button">Yazdır</button><button class="temizle" id="sifirla" type="button">Patikayı sıfırla</button></div>
+  </div></section>
+</main>
+<dialog id="oda" aria-labelledby="odaAd"><img class="fon" id="odaFon" alt=""><div class="oust"><button type="button" class="geri" id="kapat">← Patika</button><h2 id="odaAd"></h2><span id="odaKonu"></span></div><div id="oyun"></div>
+  <div class="son" id="son" hidden><div><p class="yz" id="yz"></p><h2 id="sonAd"></h2><p id="sonNot"></p><div class="dug"><button class="btn" type="button" id="ileri">Sıradaki adım</button><button class="btn acik" type="button" id="tekrar">Yeniden dene</button></div></div></div>
+</dialog>
+<script src="../oyun.js"></script><script src="patika.js"></script>
+</body></html>
