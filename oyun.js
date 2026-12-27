@@ -208,6 +208,7 @@
       }
       this.k.classList.remove('calisiyor'); this.cal.disabled = false; if (tur !== this.tur) return;
       this.calisiyor = false; this.isikla(0);
+      if (this.a.denendi) this.a.denendi(this.no, son);
       if (son === 'hedef') {
         const s = say(this.program), y = s <= this.adim.enaz ? 3 : s <= this.adim.enaz + 2 ? 2 : 1; this.m.classList.add('sevin');
         this.soyle(y === 3 ? 'Hedefe ulaştın, hem de en kısa kodla.' : `Hedefe ulaştın. ${this.adim.enaz} blokla da oluyor.`, 'iyi');

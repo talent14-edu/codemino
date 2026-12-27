@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giriş · Codemino</title>
+<meta name="description" content="Codemino öğrenci ve öğretmen girişi. Öğrenciler şifresini kod bloklarıyla dizer.">
+<meta name="theme-color" content="#D3121A">
+<link rel="icon" href="../img/ikon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Grandstander:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../stil.css?v=3"><link rel="stylesheet" href="giris.css">
+</head>
+<body>
+<main class="kapili" data-rol="ogrenci">
+  <div class="sol"><a class="logo" href="../" aria-label="Codemino web sitesi"><img src="../img/logo.webp" alt="Codemino" width="604" height="120"></a>
+    <div class="sahne" id="sahne"><img src="../img/sahne_giris.webp" alt=""><i class="isik" style="left:27.2%"></i><i class="isik" style="left:70%"></i>
+      <button type="button" class="kapi" data-rol="ogrenci" style="left:27.2%"><span>Öğrenci</span></button><button type="button" class="kapi" data-rol="ogretmen" style="left:70%"><span>Öğretmen</span></button>
+      <img class="yuruyen" id="yuruyen" src="../img/k_uzay_on.webp" alt=""></div></div>
+  <div class="sag"><div class="sek" role="group" aria-label="Kim giriyor?"><button type="button" data-rol="ogrenci">Öğrenciyim</button><button type="button" data-rol="ogretmen">Öğretmenim</button></div>
+    <form id="fOgr" novalidate><h1>Şifreni blokla diz</h1><label for="kul">Kullanıcı adın<input id="kul" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+      <fieldset><legend>Dört blokluk şifren</legend><div class="yuvalar" id="yuvalar" aria-live="polite"></div><div class="tuslar" id="tuslar"></div></fieldset>
+      <p class="uyari" role="alert" id="uOgr"></p><button class="btn" type="submit">Kapıyı aç</button><p class="yard">Şifreni unuttuysan öğretmenin sana yeni bir giriş kartı verir.</p></form>
+    <form id="fOgt" novalidate hidden><h1>Sınıfına hoş geldin</h1><label for="eposta">E-posta<input id="eposta" type="email" autocomplete="username"></label><label for="sifre">Şifre<input id="sifre" type="password" autocomplete="off"></label>
+      <p class="uyari" role="alert" id="uOgt"></p><button class="btn" type="submit">Giriş yap</button><p class="yard">Şifre yenileme işlemini okul yöneticiniz yapar.</p></form>
+    <div class="ornek"><b>Tanıtım sürümü</b><p>Burada yalnız örnek hesaplar açılır. Gerçek şifreni yazma.</p><button type="button" id="doldur"></button><a href="https://app.talent14.com/games">Okul hesabınla Talent14’e gir ↗</a></div></div>
+</main>
+<script src="../oyun.js?v=4"></script><script src="../alan/veri.js?v=1"></script><script src="giris.js"></script>
+</body></html>

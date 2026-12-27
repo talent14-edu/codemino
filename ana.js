@@ -76,7 +76,7 @@ $('#sorular').innerHTML = [
   ['Python ve JavaScript ne zaman devreye giriyor?', 'Oyun ekranında Blockly, Python ve JavaScript sekmeleri bulunur. Çocuk ilk günden blokların kod karşılığını görebilir, hazır olunca kendisi yazar.'],
   ['Hangi cihazlarda çalışır?', 'Güncel bir tarayıcısı olan bilgisayar, tablet ve akıllı tahtada. Kurulum gerekmez.'],
   ['Bu sitedeki patika kayıt istiyor mu?', 'İstemiyor. İlerleme yalnızca kullandığınız tarayıcıda saklanır, hiçbir yere gönderilmez.'],
-  ['Codemino’ya nasıl erişiriz?', 'Codemino, Talent14 içinde açılır. Okulunuzun hesabı varsa “Giriş yap” sizi oyunlara götürür; yoksa demo isteyebilirsiniz.']
+  ['Codemino’ya nasıl erişiriz?', 'Codemino, Talent14 içinde açılır. Okulunuzun hesabı varsa giriş sayfasındaki Talent14 bağlantısı sizi oyunlara götürür; yoksa demo isteyebilirsiniz. Giriş sayfasındaki örnek hesaplarla öğrenci ve öğretmen alanlarını hemen gezebilirsiniz.']
 ].map((s, i) => `<details${i ? '' : ' open'}><summary>${s[0]}</summary><p>${s[1]}</p></details>`).join('');
 
 $('#form').onsubmit = e => {
