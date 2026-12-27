@@ -1,7 +1,7 @@
 /* Okul verisi: giriş, öğrenci ve öğretmen alanı aynı kaydı okur. Tanıtım sürümünde her şey bu tarayıcıda durur. */
 (function (kok) {
   'use strict';
-  const { ADIM, DUNYA } = kok.Codemino, AN = 'codemino.okul', OT = 'codemino.oturum', SURUM = 1;
+  const { ADIM, DUNYA, patika } = kok.Codemino, AN = 'codemino.okul', OT = 'codemino.oturum', SURUM = 2;
   const SIRA = ['uzay', 'galaksi', 'kutup', 'ciftlik'], SIFRE = ['ileri', 'sag', 'sol', 'tekrar'];
   const ADLAR = ['Ela', 'Kerem', 'Zeynep', 'Mert', 'Defne', 'Yusuf', 'Elif', 'Ömer', 'Asya', 'Emir', 'Nehir', 'Alp', 'Duru', 'Can', 'Lina', 'Aras', 'Eymen', 'Mira', 'Kuzey', 'İpek'];
   const SOY = ['Kaya', 'Demir', 'Yıldız', 'Şahin', 'Çelik', 'Aydın', 'Öztürk', 'Arslan', 'Doğan', 'Koç', 'Kurt', 'Polat', 'Güneş'];
@@ -25,6 +25,12 @@
     const ada = { id: 'ada', sinif: 's4a', ad: 'Ada Yılmaz', kullanici: 'ada.yilmaz', sifre: ['ileri', 'ileri', 'sag', 'ileri'], yildiz: { 0: 3, 1: 3, 2: 2, 3: 3 }, deneme: { 0: 1, 1: 2, 2: 3, 3: 1 }, kod: {}, avatar: 'galaksi' };
     for (let a = 0; a < 4; a++) ada.kod[a] = JSON.parse(JSON.stringify(ADIM[a].cozum));
     ada.kod[2].splice(1, 0, { t: 'sol' }, { t: 'sag' });
+    /* öteki oyunlarda da biraz ilerleme olsun */
+    ogr.forEach((o, i) => ['uzay', 'galaksi', 'ali', 'boo', 'cizz'].forEach(id => {
+      const l = patika(id).liste, n = Math.floor(r() * 7); for (let a = 0; a < n; a++) { o.yildiz[l[a]] = r() > .4 ? 3 : 2; o.deneme[l[a]] = 1 + Math.floor(r() * 3); }
+      o.deneme[l[n]] = i % 4 ? Math.floor(r() * 3) : 5 + Math.floor(r() * 3);
+    }));
+    const kose = patika('uzay').liste; [3, 3, 2].forEach((y, a) => { ada.yildiz[kose[a]] = y; ada.deneme[kose[a]] = 1; ada.kod[kose[a]] = JSON.parse(JSON.stringify(ADIM[kose[a]].cozum)); }); ada.kod[kose[2]].push({ t: 'sag' });
     ogr.unshift(ada);
     return { surum: SURUM, siniflar: siniflar.map(([id, ad]) => ({ id, ad })), ogr, secili: 's4a',
       odev: [{ id: 'd1', sinif: 's4a', kime: 'tum', bas: 3, son: 5, baslik: 'Galaksi’yi bitir', tarih: gun(4) }, { id: 'd2', sinif: 's5c', kime: 'tum', bas: 6, son: 8, baslik: 'Kutup görevleri', tarih: gun(2) }, { id: 'd3', sinif: 's6a', kime: 'tum', bas: 9, son: 10, baslik: 'Koşullara giriş', tarih: gun(6) }],
@@ -39,30 +45,20 @@
     sifirla() { v = ornek(); yaz(); },
     sinif: id => oku().siniflar.find(s => s.id === id), ogrenci: id => oku().ogr.find(o => o.id === id),
     sinifOgr: id => oku().ogr.filter(o => o.sinif === id).sort((a, b) => a.ad.localeCompare(b.ad, 'tr')),
-    biten: o => ADIM.filter((_, i) => o.yildiz[i]).length, yildiz: o => Object.values(o.yildiz).reduce((a, b) => a + b, 0),
-    siradaki: o => { const i = ADIM.findIndex((_, i) => !o.yildiz[i]); return i < 0 ? 12 : i; },
+    biten: (o, p = 'kod') => patika(p).liste.filter(i => o.yildiz[i]).length, yildiz: o => Object.values(o.yildiz).reduce((a, b) => a + b, 0),
+    siradaki: (o, p = 'kod') => { const l = patika(p).liste, i = l.findIndex(i => !o.yildiz[i]); return i < 0 ? l.length : i; },
     /* Kaçan ilmek: beş ve üstü denemeye rağmen bitmeyen adım */
     takildi: (o, i) => !o.yildiz[i] && (o.deneme[i] || 0) >= 5,
     odevAlan: d => Okul.sinifOgr(d.sinif).filter(o => d.kime === 'tum' || d.kime.includes(o.id)),
-    odevBitti: (d, o) => { for (let i = d.bas; i <= d.son; i++) if (!o.yildiz[i]) return false; return true; },
+    odevAdim: d => patika(d.patika).liste.slice(d.bas, d.son + 1),
+    odevBitti: (d, o) => Okul.odevAdim(d).every(i => o.yildiz[i]),
     odevleri: o => oku().odev.filter(d => d.sinif === o.sinif && (d.kime === 'tum' || d.kime.includes(o.id))),
-    aralik: d => d.bas === d.son ? `${d.bas + 1}. adım` : `${d.bas + 1}–${d.son + 1}. adımlar`,
+    aralik: d => patika(d.patika).ad + ', ' + (d.bas === d.son ? `${d.bas + 1}. adım` : `${d.bas + 1}–${d.son + 1}. adımlar`),
     tarih: t => new Date(t + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }),
     gun,
     oturum() { try { return JSON.parse(localStorage.getItem(OT)); } catch { return null; } },
     girisYap(rol, id) { localStorage.setItem(OT, JSON.stringify({ rol, id })); },
     cikis() { localStorage.removeItem(OT); }
   };
-  const K = 'Kolay', O = 'Orta', Z = 'Zor';
-  /* Bölüm adları app.talent14.com/games ile aynı */
-  kok.OYUNLAR = [
-    ['uzay', 'Uzay Macerası', 'Mars’ta ilk komutlar', [['Hareketler 1 ve 2', K], ['Döngüler 1, 2, 3', O], ['Hata ayıklama', O]]],
-    ['galaksi', 'Galaksi Macerası', 'Döngülere kolay başlangıç', [['Hareket', K], ['Uzay gemisi', K], ['Döngü, iç içe ve ileri döngü', K], ['Kodlama Saati', K]]],
-    ['kutup', 'Kutup Macerası', 'Döngüler iç içe geçer', [['İç içe döngüler', O], ['While döngüsü 1 ve 2', O], ['Koşullar: if, if else', O], ['Hata ayıklama', O]]],
-    ['ciftlik', 'Çiftlik Macerası', 'Tarlada karar verme', [['İç içe döngüler', O], ['While döngüsü 1 ve 2', O], ['Koşullar: if, if else', O], ['Hata ayıklama', O]]],
-    ['ali', 'CodeAli', 'Kâşif Ali ile temeller', [['Temeller 1 ve 2', K], ['Döngüler ve while', O], ['if else', O]]],
-    ['boo', 'CodeBoo', 'Değişkenler ve diziler', [['Temeller 1 ve 2', K], ['Temeller 3, değişkenler', O], ['Diziler', Z]]],
-    ['cizz', 'CodeCizz', 'Kodla desen çizme', [['Bölüm 1 ve 2', K], ['Bölüm 3, 4, 5', O], ['Bölüm 6 ve 7', Z]]]
-  ];
   kok.Okul = Okul;
 })(window);
