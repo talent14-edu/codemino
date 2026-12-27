@@ -28,14 +28,14 @@ function kodYaz(id) {
 function ac(id, n) {
   p = patika(id); no = Math.max(0, Math.min(p.liste.length - 1, (+n || 1) - 1)); while (!acik(p, no, v.yildiz)) no--;
   if (!oda.open) { const b = bolumu(p, no) + 1; oyunSayfa(p.id, b); onceki = `#oyun/${p.id}/${b}`; } const i = p.liste[no], a = ADIM[i]; $('#son').hidden = true;
-  $('#odaAd').textContent = `${no + 1}. ${a.ad}`; $('#odaKonu').textContent = `${p.ad}, ${a.konu.toLocaleLowerCase('tr')}`; $('#odaFon').src = `../img/sahne_${a.d}.webp`;
+  $('#odaAd').textContent = Codemino.adimAdi(i, no + 1); $('.araclar').hidden = !!a.oku; if (a.oku) dil = ''; $('#odaKonu').textContent = `${p.ad}, ${a.konu.toLocaleLowerCase('tr')}`; $('#odaFon').src = `../img/sahne_${a.d}.webp`;
   if (!oda.open) oda.showModal(); oyun = oyun || new Oyun($('#oyun'), { yol: '../', bitti, degisti() { if (oyun) kodYaz(); }, satir: kodYaz }); oyun.yukle(i); oda.scrollTop = 0;
 }
 function bitti(i, y) {
   v.yildiz[i] = Math.max(y, v.yildiz[i] || 0); kaydet(); puan(); const b = bolumu(p, no); onceki = `#oyun/${p.id}/${b + 1}`;
   setTimeout(() => {
     if (!oda.open || p.liste[no] !== i) return; const son = no === p.liste.length - 1, bs = !son && bolumu(p, no + 1) !== b, tam = biten(p, v.yildiz) === p.liste.length;
-    $('#yz').innerHTML = yildiz(y); $('#sonAd').textContent = ['', ADIM[i].d === 'cizz' ? 'Desen tamam' : 'Hedefe vardın', 'Çok iyi', 'En kısa kod'][y]; $('#sonNot').textContent = (y === 3 ? 'Üç yıldızın üçü de senin.' : `${ADIM[i].enaz} blokla çözersen üç yıldız alırsın.`) + (bs ? ` “${p.bolum[b].ad}” bölümünün sonuna geldin.` : '');
+    $('#yz').innerHTML = yildiz(y); const [sa, sn] = Codemino.sonYazi(i, y); $('#sonAd').textContent = sa; $('#sonNot').textContent = sn + (bs ? ` “${p.bolum[b].ad}” bölümünün sonuna geldin.` : '');
     $('#ileri').textContent = son ? (tam ? 'Belgeyi al' : 'Patikaya dön') : bs ? 'Sıradaki bölüm' : 'Sıradaki adım'; $('#son').hidden = false; $('#ileri').focus();
   }, 1300);
 }

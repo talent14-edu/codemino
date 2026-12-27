@@ -89,16 +89,16 @@
     document.body.append(d); oda = ayar;
     const yazDil = () => { $('.kodpen', d).hidden = !dil; $$('[data-dil]', d).forEach(b => b.setAttribute('aria-pressed', b.dataset.dil === dil)); if (dil) { $('.kodpen b', d).textContent = dil === 'py' ? 'Python' : 'JavaScript'; $('.kodpen pre', d).innerHTML = metin(oyun.program, dil); } };
     oyun = new Oyun($('#oyun', d), { yol: '../', degisti() { if (oyun) yazDil(); }, satir(id) { $$('.kodpen .suan', d).forEach(e => e.classList.remove('suan')); if (id) $$(`.kodpen [data-id="${id}"]`, d).forEach(e => e.classList.add('suan')); },
-      denendi: ayar.denendi, bitti(i, y) { const ek = ayar.bitti ? ayar.bitti(i, y, kopya(oyun.program)) : ''; setTimeout(() => { if (!d.open || no !== i) return; const s = $('.son', d); s.firstElementChild.innerHTML = `${yildizlar(y)}<h2>${['', ADIM[i].d === 'cizz' ? 'Desen tamam' : 'Hedefe vardın', 'Çok iyi', 'En kısa kod'][y]}</h2><p>${y === 3 ? 'Görevi en az blokla çözdün.' : `${ADIM[i].enaz} blokla çözersen üç yıldız olur.`}</p>${ek || ''}<div class="dug">${sira < p.liste.length - 1 ? `<a class="btn" href="#adim/${p.id}/${sira + 2}">${bolumu(p, sira) === bolumu(p, sira + 1) ? 'Sıradaki adım' : 'Sıradaki bölüm'}</a>` : '<button type="button" class="btn" data-bitir>Patikaya dön</button>'}<button type="button" class="btn acik" data-tekrar>Yeniden dene</button></div>`; s.hidden = false; $('.btn', s).focus(); }, 1300); } });
+      denendi: ayar.denendi, bitti(i, y) { const ek = ayar.bitti ? ayar.bitti(i, y, kopya(oyun.program)) : ''; setTimeout(() => { if (!d.open || no !== i) return; const s = $('.son', d); s.firstElementChild.innerHTML = `${yildizlar(y)}<h2>${Codemino.sonYazi(i, y)[0]}</h2><p>${Codemino.sonYazi(i, y)[1]}</p>${ek || ''}<div class="dug">${sira < p.liste.length - 1 ? `<a class="btn" href="#adim/${p.id}/${sira + 2}">${bolumu(p, sira) === bolumu(p, sira + 1) ? 'Sıradaki adım' : 'Sıradaki bölüm'}</a>` : '<button type="button" class="btn" data-bitir>Patikaya dön</button>'}<button type="button" class="btn acik" data-tekrar>Yeniden dene</button></div>`; s.hidden = false; $('.btn', s).focus(); }, 1300); } });
     d.onclick = e => { const t = e.target.closest('[data-dil],.coz,.geri,[data-tekrar],[data-bitir]'); if (!t) return;
       if (t.dataset.dil) { dil = dil === t.dataset.dil ? '' : t.dataset.dil; yazDil(); }
-      else if (t.matches('.coz')) { oyun.yukle(no); oyun.program = kopya(ADIM[no].cozum); oyun.yenile(); oyun.soyle('Çözüm hazır. Çalıştır’a basıp birlikte izleyin.'); }
+      else if (t.matches('.coz')) { if (ADIM[no].oku) { oyun.okuYaz(1); return oyun.soyle('Sıra sarı satırda.'); } oyun.yukle(no); oyun.program = kopya(ADIM[no].cozum); oyun.yenile(); oyun.soyle('Çözüm hazır. Çalıştır’a basıp birlikte izleyin.'); }
       else if (t.matches('[data-tekrar]')) { $('.son', d).hidden = true; oyun.yukle(no); } else d.close(); };
     d.onclose = () => { oyun.tur++; if (/^#adim/.test(location.hash)) location.hash = yonlendir.onceki || '#patika'; };
   }
   function odaAc(pid, s) {
     const d = $('#oda'); p = patika(pid); sira = s; no = p.liste[s]; const a = ADIM[no]; if (yonlendir.onceki && /^#oyun/.test(yonlendir.onceki)) yonlendir.onceki = `#oyun/${p.id}/${bolumu(p, s) + 1}`;
-    $('.son', d).hidden = true; $('#odaAd').textContent = `${s + 1}. ${a.ad}`; $('.konu', d).textContent = `${p.ad}, ${a.konu.toLocaleLowerCase('tr')}`; $('.fon', d).src = `../img/sahne_${a.d}.webp`;
+    $('.son', d).hidden = true; $('#odaAd').textContent = Codemino.adimAdi(no, s + 1); $$('[data-dil]', d).forEach(b => b.hidden = !!a.oku); if (a.oku) dil = ''; $('.konu', d).textContent = `${p.ad}, ${a.konu.toLocaleLowerCase('tr')}`; $('.fon', d).src = `../img/sahne_${a.d}.webp`;
     if (!d.open) d.showModal(); oyun.yukle(no); d.scrollTop = 0;
   }
   function oyunlar(baslik, alt, y, not) {

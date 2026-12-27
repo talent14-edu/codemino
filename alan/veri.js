@@ -1,7 +1,7 @@
 /* Okul verisi: giriş, öğrenci ve öğretmen alanı aynı kaydı okur. Tanıtım sürümünde her şey bu tarayıcıda durur. */
 (function (kok) {
   'use strict';
-  const { ADIM, DUNYA, patika } = kok.Codemino, AN = 'codemino.okul', OT = 'codemino.oturum', SURUM = 2;
+  const { ADIM, DUNYA, patika } = kok.Codemino, AN = 'codemino.okul', OT = 'codemino.oturum', SURUM = 3;
   const SIRA = ['uzay', 'galaksi', 'kutup', 'ciftlik'], SIFRE = ['ileri', 'sag', 'sol', 'tekrar'];
   const ADLAR = ['Ela', 'Kerem', 'Zeynep', 'Mert', 'Defne', 'Yusuf', 'Elif', 'Ömer', 'Asya', 'Emir', 'Nehir', 'Alp', 'Duru', 'Can', 'Lina', 'Aras', 'Eymen', 'Mira', 'Kuzey', 'İpek'];
   const SOY = ['Kaya', 'Demir', 'Yıldız', 'Şahin', 'Çelik', 'Aydın', 'Öztürk', 'Arslan', 'Doğan', 'Koç', 'Kurt', 'Polat', 'Güneş'];
@@ -53,7 +53,7 @@
     odevAdim: d => patika(d.patika).liste.slice(d.bas, d.son + 1),
     odevBitti: (d, o) => Okul.odevAdim(d).every(i => o.yildiz[i]),
     odevleri: o => oku().odev.filter(d => d.sinif === o.sinif && (d.kime === 'tum' || d.kime.includes(o.id))),
-    aralik: d => patika(d.patika).ad + ', ' + (d.bas === d.son ? `${d.bas + 1}. adım` : `${d.bas + 1}–${d.son + 1}. adımlar`),
+    aralik: d => { const p = patika(d.patika), { bolumu, adimNo } = kok.Codemino, b = bolumu(p, d.bas), x = p.liste[d.bas], y = p.liste[d.son]; if (ADIM[x].o && bolumu(p, d.son) === b) return `${p.ad}, ${p.bolum[b].ad}, ${d.bas === d.son ? '' : adimNo(x) + '–'}${adimNo(y)}. ${d.bas === d.son ? 'adım' : 'adımlar'}`; return p.ad + ', ' + (d.bas === d.son ? `${d.bas + 1}. adım` : `${d.bas + 1}–${d.son + 1}. adımlar`); },
     tarih: t => new Date(t + 'T12:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' }),
     gun,
     oturum() { try { return JSON.parse(localStorage.getItem(OT)); } catch { return null; } },

@@ -36,8 +36,8 @@ function basla() {
     const l = ADIM.map((a, i) => i).filter(i => ben.kod[i]); let i = n ? +n - 1 : l.includes(3) ? 3 : l[l.length - 1];
     if (!l.length) { ekran().innerHTML = `<header class="bas"><h1>Kod defterim</h1><p>Çözdüğün her adımın kodu buraya yazılır.</p></header><div class="kart bos">${I('i_defter')}<h2>Defterin boş</h2><p>İlk adımı bitir, kodun ilk sayfaya yazılsın.</p><a class="btn" href="#adim/1">İlk adımı oyna</a></div>`; return; }
     if (!l.includes(i)) i = l[l.length - 1]; const p = ben.kod[i], a = ADIM[i], s = say(p);
-    ekran().innerHTML = `<header class="bas"><h1>Kod defterim</h1><p>Çözdüğün adımların kodu, üç dilde yan yana.</p></header><div class="defter"><nav class="kart" aria-label="Sayfalar">${l.map(k => `<a href="#defter/${k + 1}" ${k === i ? 'aria-current="page"' : ''} style="--r:${DUNYA[ADIM[k].d].renk}"><b>${yer(k).no + 1}</b><span>${ADIM[k].ad}<small>${yer(k).p.ad}</small></span></a>`).join('')}</nav>
-      <section class="kart sayfa"><div class="satirbas"><h2>${yer(i).no + 1}. ${a.ad}</h2>${yildizlar(ben.yildiz[i])}</div><p>${a.gorev} <b>${s} blok kullandın${s > a.enaz ? `, ${a.enaz} blokla da oluyor` : ''}.</b></p>
+    ekran().innerHTML = `<header class="bas"><h1>Kod defterim</h1><p>Çözdüğün adımların kodu, üç dilde yan yana.</p></header><div class="defter"><nav class="kart" aria-label="Sayfalar">${l.map(k => `<a href="#defter/${k + 1}" ${k === i ? 'aria-current="page"' : ''} style="--r:${DUNYA[ADIM[k].d].renk}"><b>${Codemino.adimNo(k, yer(k).no + 1)}</b><span>${ADIM[k].ad}<small>${yer(k).p.ad}</small></span></a>`).join('')}</nav>
+      <section class="kart sayfa"><div class="satirbas"><h2>${Codemino.adimAdi(i, yer(i).no + 1)}</h2>${yildizlar(ben.yildiz[i])}</div><p>${a.gorev} <b>${s} blok kullandın${s > a.enaz ? `, ${a.enaz} blokla da oluyor` : ''}.</b></p>
       <div class="ucd"><div><h3>Blok</h3><div class="blokliste">${Alan.bloklar(p)}</div></div><div><h3>Python</h3><pre tabindex="0">${Alan.metin(p, 'py')}</pre></div><div><h3>JavaScript</h3><pre tabindex="0">${Alan.metin(p, 'js')}</pre></div></div>
       <div class="dug"><a class="btn" href="#adim/${yer(i).p.id}/${yer(i).no + 1}">${s > a.enaz ? 'Daha kısasını dene' : 'Yeniden oyna'}</a><button type="button" class="btn acik" id="kopya">Python’u kopyala</button></div></section></div>`;
     $('#kopya').onclick = () => navigator.clipboard.writeText(Codemino.kod(p, 'py').map(c => c.s).join('\n')).then(() => Alan.tost('Python kodu kopyalandı.'), () => Alan.tost('Kopyalanamadı. Kodu seçip kopyalayabilirsin.'));
@@ -57,7 +57,7 @@ function basla() {
   Alan.odaKur({
     denendi(i) { if (!ben.yildiz[i]) { ben.deneme[i] = (ben.deneme[i] || 0) + 1; Okul.yaz(); } },
     bitti(i, y, p) {
-      const once = alinan(), yeni = !ben.yildiz[i], od = acikOdev(); if (y >= (ben.yildiz[i] || 0)) { ben.yildiz[i] = y; ben.kod[i] = p; } Okul.yaz(); puan();
+      const once = alinan(), yeni = !ben.yildiz[i], od = acikOdev(); if (y >= (ben.yildiz[i] || 0)) { ben.yildiz[i] = y; if (p.length) ben.kod[i] = p; } Okul.yaz(); puan();
       const r = alinan().filter(x => !once.includes(x)), bo = od.filter(d => Okul.odevBitti(d, ben));
       return (yeni && i < 12 ? '<p class="ekle">Atkına bir sıra örüldü.</p>' : '') + r.map(x => `<p class="ekle roz">${I('r_' + x[0])}Yeni rozet: ${x[1]}</p>`).join('') + bo.map(d => `<p class="ekle">Ödev bitti: ${esc(d.baslik)}</p>`).join('');
     }

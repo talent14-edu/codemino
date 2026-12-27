@@ -73,3 +73,4 @@ dialog::backdrop{background:#2b0a2299}.kutu{border:0;border-radius:28px;padding:
 
 .psayfa{border-radius:28px;--py:max(600px,calc(100vh - 110px))}.patsec{display:inline-flex;align-items:center;gap:8px;font-weight:700}.patsec select{min-height:44px;border:2px solid #d8cde0;border-radius:12px;padding:6px 10px;background:#fff;font-weight:700;max-width:220px}.odevf .patsec{margin:0 0 12px}.defter nav a small{display:block;font-weight:600;font-size:13px;opacity:.75}
 @media(min-width:721px){.alan .pkartlar{grid-template-columns:repeat(auto-fill,minmax(215px,1fr))}.alan .pkart{min-height:292px}.alan .pkartlar.karma{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.alan .karma .pkart{min-height:225px}.alan .pkart .kis{height:150px}.alan .karma .pkart .kis{height:78px}}
+.bolsec{margin-left:14px}@media(max-width:720px){.bolsec{margin-left:0}}
