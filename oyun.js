@@ -14,11 +14,11 @@
   };
 
   const ADIM = [
-    { d: 'uzay', ad: 'İlk adımlar', konu: 'Hareketler', gorev: 'Maymunu hedefe ulaştır. Her “ilerle” bir kare yürütür.', blok: ['ileri'], enaz: 3, yon: 0,
+    { d: 'uzay', ad: 'İlk adımlar', konu: 'Hareketler', gorev: 'Codemino’yu hedefe ulaştır. Her “ilerle” bir kare yürütür.', blok: ['ileri'], enaz: 3, yon: 0,
       harita: ['#...#', 'S..G.', '..#..', '.#...'], cozum: [I(), I(), I()] },
     { d: 'uzay', ad: 'Köşeyi dön', konu: 'Hareketler', gorev: 'Kaya yolu kapatmış. Önce yürü, sonra sağa dön.', blok: ['ileri', 'sag', 'sol'], enaz: 5, yon: 0,
       harita: ['S..#.', '##..#', '..G..', '.#..#'], cozum: [I(), I(), SAG(), I(), I()] },
-    { d: 'uzay', ad: 'Kayaların arası', konu: 'Hareketler', gorev: 'İki dönüş gerekiyor. Maymunun baktığı yöne dikkat et.', blok: ['ileri', 'sag', 'sol'], enaz: 7, yon: 0,
+    { d: 'uzay', ad: 'Kayaların arası', konu: 'Hareketler', gorev: 'İki dönüş gerekiyor. Codemino’nun baktığı yöne dikkat et.', blok: ['ileri', 'sag', 'sol'], enaz: 7, yon: 0,
       harita: ['S.#..', '#.#.#', '#..G.', '.##..'], cozum: [I(), SAG(), I(), I(), SOL(), I(), I()] },
     { d: 'galaksi', ad: 'Aynı şeyi beş kez', konu: 'Döngü', gorev: 'Beş kez “ilerle” yazma. “Tekrar” içine bir tane koy.', blok: ['ileri', 'sag', 'sol', 'tekrar'], enaz: 2, yon: 0,
       harita: ['.#..#.', 'S....G', '..#...'], cozum: [T(5, I())] },
@@ -32,7 +32,7 @@
       harita: ['S...#..', '.##.#.#', '#.#....', '..#.##.', '.#..#.G'], cozum: [T(2, T(3, I()), SAG(), T(2, I()), SOL())] },
     { d: 'kutup', ad: 'Hatayı bul', konu: 'Hata ayıklama', gorev: 'Kod hazır ama yanlış çalışıyor. Çalıştır, izle, düzelt.', blok: ['ileri', 'sag', 'sol', 'tekrar'], enaz: 6, yon: 0,
       harita: ['S..#.', '##...', '.##.G', '#..#.'], hazir: [T(2, I(), I(), SOL(), I(), SAG())], cozum: [T(2, I(), I(), SAG(), I(), SOL())] },
-    { d: 'ciftlik', ad: 'Önün kapalıysa', konu: 'Koşullu ifade: if', gorev: 'Maymun karar versin: önü kapalıysa sağa dönsün, sonra ilerlesin.', blok: ['ileri', 'sag', 'sol', 'tekrar', 'eger'], enaz: 4, yon: 0,
+    { d: 'ciftlik', ad: 'Önün kapalıysa', konu: 'Koşullu ifade: if', gorev: 'Codemino karar versin: önü kapalıysa sağa dönsün, sonra ilerlesin.', blok: ['ileri', 'sag', 'sol', 'tekrar', 'eger'], enaz: 4, yon: 0,
       harita: ['S....', '.##..', '#..#.', '.#.#.', '..#.G'], cozum: [T(8, E(SAG()), I())] },
     { d: 'ciftlik', ad: 'Ya da yürü', konu: 'Koşullu ifade: if else', gorev: 'Önü kapalıysa dön, değilse yürü. Tek kural bütün tarlayı dolaştırır.', blok: ['ileri', 'sag', 'sol', 'tekrar', 'degil'], enaz: 4, yon: 0,
       harita: ['S....', '####.', 'G.##.', '.###.', '.....'], cozum: [T(17, D([SAG()], [I()]))] },
